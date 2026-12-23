@@ -27,3 +27,14 @@ def knight_move(start: Tuple[int, int],
                 seen.add((a, b))
                 queue.append(((a, b), distance + 1))
     raise RuntimeError("Путь не найден.")
+
+
+def knights_collision(first: Tuple[int, int],
+                      second: Tuple[int, int]) -> int:
+    """Оба коня ходят одновременно. При невозможности вернуть -1."""
+    distance = knight_move(first, second)
+    if distance == 0:
+        raise ValueError("Начальные клетки должны различаться.")
+    if distance % 2:
+        return -1
+    return distance // 2
